@@ -1,0 +1,127 @@
+
+
+Analyzing model 
+C:/Users/rayan/STM32Cube/Repository/Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/windows/stedgeai.exe analyze --target stm32l4 --name emnist -m C:/Users/rayan/Documents/ISMIN/3A_S9/ES/Embedded AI/models/5dense-mnist-10class-finetuned.h5 --compression none --verbosity 1 --workspace C:/Users/rayan/AppData/Local/Temp/mxAI_workspace7484981150163008264686853361546067 --output C:/Users/rayan/.stm32cubemx/emnist_output 
+ST Edge AI Core v2.2.0-20266 2adc00962 
+Creating c (debug) info json file C:\Users\rayan\.stm32cubemx\emnist_output\emnist_c_info.json 
+  
+ Exec/report summary (analyze) 
+ ---------------------------------------------------------------------------------------------------------------------- 
+ model file         :   C:\Users\rayan\Documents\ISMIN\3A_S9\ES\Embedded AI\models\5dense-mnist-10class-finetuned.h5    
+ type               :   keras                                                                                           
+ c_name             :   emnist                                                                                          
+ compression        :   none                                                                                            
+ options            :   allocate-inputs, allocate-outputs                                                               
+ optimization       :   balanced                                                                                        
+ target/series      :   stm32l4                                                                                         
+ workspace dir      :   C:\Users\rayan\AppData\Local\Temp\mxAI_workspace7484981150163008264686853361546067              
+ output dir         :   C:\Users\rayan\.stm32cubemx\emnist_output                                                       
+ model_fmt          :   float                                                                                           
+ model_name         :   node_5densemnist10classfinetuned                                                                
+ model_hash         :   0xe6e63b7e51fce3722675d98536eaf0b0                                                              
+ params #           :   477,050 items (1.82 MiB)                                                                        
+ ---------------------------------------------------------------------------------------------------------------------- 
+ input 1/1          :   'input_0', f32(1x784), 3.06 KBytes, activations                                                 
+ output 1/1         :   'dense_18', f32(1x10), 40 Bytes, activations                                                    
+ macc               :   477,920                                                                                         
+ weights (ro)       :   1,908,200 B (1.82 MiB) (1 segment)                                                              
+ activations (rw)   :   5,184 B (5.06 KiB) (1 segment) *                                                                
+ ram (total)        :   5,184 B (5.06 KiB) = 5,184 + 0 + 0                                                              
+ ---------------------------------------------------------------------------------------------------------------------- 
+ (*) 'input'/'output' buffers are allocated in the activations buffer 
+Computing AI RT data/code size (target=stm32l4).. 
+ Model name - node_5densemnist10classfinetuned 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ m_id   layer (original)         oshape        param/size               macc     connected to 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ 0      input_0 (None)           [b:1,c:784] 
+        dense_14_dense (Dense)   [b:1,c:512]   401,920/1,607,680     401,920          input_0 
+        dense_14 (Dense)         [b:1,c:512]                             512   dense_14_dense 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ 1      dense_15_dense (Dense)   [b:1,c:128]   65,664/262,656         65,664         dense_14 
+        dense_15 (Dense)         [b:1,c:128]                             128   dense_15_dense 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ 2      dense_16_dense (Dense)   [b:1,c:64]    8,256/33,024            8,256         dense_15 
+        dense_16 (Dense)         [b:1,c:64]                               64   dense_16_dense 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ 3      dense_17_dense (Dense)   [b:1,c:16]    1,040/4,160             1,040         dense_16 
+        dense_17 (Dense)         [b:1,c:16]                               16   dense_17_dense 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ 4      dense_18_dense (Dense)   [b:1,c:10]    170/680                   170         dense_17 
+        dense_18 (Dense)         [b:1,c:10]                              150   dense_18_dense 
+ ------ ------------------------ ------------- ------------------- --------- ---------------- 
+ model: macc=477,920 weights=1,908,200 activations=-- io=-- 
+ Number of operations per c-layer 
+ ------- ------ ------------------------- --------- -------------- 
+ c_id    m_id   name (type)                     #op           type 
+ ------- ------ ------------------------- --------- -------------- 
+ 0       0      dense_14_dense (Dense)      401,920   smul_f32_f32 
+ 1       0      dense_14 (Nonlinearity)         512     op_f32_f32 
+ 2       1      dense_15_dense (Dense)       65,664   smul_f32_f32 
+ 3       1      dense_15 (Nonlinearity)         128     op_f32_f32 
+ 4       2      dense_16_dense (Dense)        8,256   smul_f32_f32 
+ 5       2      dense_16 (Nonlinearity)          64     op_f32_f32 
+ 6       3      dense_17_dense (Dense)        1,040   smul_f32_f32 
+ 7       3      dense_17 (Nonlinearity)          16     op_f32_f32 
+ 8       4      dense_18_dense (Dense)          170   smul_f32_f32 
+ 9       4      dense_18 (Nonlinearity)         150     op_f32_f32 
+ ------- ------ ------------------------- --------- -------------- 
+ total                                      477,920 
+ Number of operation types 
+ ---------------- --------- ----------- 
+ operation type           #           % 
+ ---------------- --------- ----------- 
+ smul_f32_f32       477,050       99.8% 
+ op_f32_f32             870        0.2% 
+ Complexity report (model) 
+ ------ ---------------- ------------------------- ------------------------- -------- 
+ m_id   name             c_macc                    c_rom                     c_id 
+ ------ ---------------- ------------------------- ------------------------- -------- 
+ 0      input_0          ||||||||||||||||  84.2%   ||||||||||||||||  84.3%   [0, 1] 
+ 1      dense_15_dense   |||               13.8%   |||               13.8%   [2, 3] 
+ 2      dense_16_dense   |                  1.7%   |                  1.7%   [4, 5] 
+ 3      dense_17_dense   |                  0.2%   |                  0.2%   [6, 7] 
+ 4      dense_18_dense   |                  0.1%   |                  0.0%   [8, 9] 
+ ------ ---------------- ------------------------- ------------------------- -------- 
+ macc=477,920 weights=1,908,200 act=5,184 ram_io=0 
+ Requested memory size by section - "stm32l4" target 
+ ------------------------------ ------- ----------- ------- ------- 
+ module                            text      rodata    data     bss 
+ ------------------------------ ------- ----------- ------- ------- 
+ NetworkRuntime1020_CM4_GCC.a     6,924           0       0       0 
+ emnist.o                           688          80   2,720     172 
+ emnist_data.o                       48          16      88       0 
+ lib (toolchain)*                   614          24       0       0 
+ ------------------------------ ------- ----------- ------- ------- 
+ RT total**                       8,274         120   2,808     172 
+ ------------------------------ ------- ----------- ------- ------- 
+ weights                              0   1,908,200       0       0 
+ activations                          0           0       0   5,184 
+ io                                   0           0       0       0 
+ ------------------------------ ------- ----------- ------- ------- 
+ TOTAL                            8,274   1,908,320   2,808   5,356 
+ ------------------------------ ------- ----------- ------- ------- 
+ *  toolchain objects (libm/libgcc*) 
+ ** RT AI runtime objects (kernels+infrastructure) 
+  Summary - "stm32l4" target 
+  -------------------------------------------------- 
+               FLASH (ro)     %*   RAM (rw)       % 
+  -------------------------------------------------- 
+  RT total         11,202   0.6%      2,980   36.5% 
+  -------------------------------------------------- 
+  TOTAL         1,919,402             8,164 
+  -------------------------------------------------- 
+  *  rt/total 
+Creating txt report file C:\Users\rayan\.stm32cubemx\emnist_output\emnist_analyze_report.txt 
+elapsed time (analyze): 15.898s 
+Model file:      5dense-mnist-10class-finetuned.h5 
+Total Flash:     1919402 B (1.83 MiB) 
+    Weights:     1908200 B (1.82 MiB) 
+    Library:     11202 B (10.94 KiB) 
+Total Ram:       8164 B (7.97 KiB) 
+    Activations: 5184 B (5.06 KiB) 
+    Library:     2980 B (2.91 KiB) 
+    Input:       3136 B (3.06 KiB included in Activations) 
+    Output:      40 B (included in Activations) 
+Done 
+Analyze complete on AI model

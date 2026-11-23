@@ -1,0 +1,7 @@
+Intégration du modèle IA via le software CUBEAI de ST et grâce à deux méthodes différentes; la compression et la reduction de neurones.
+
+initmodel désigne le modèle initial. 
+initmodel_compressed désigne le modèle initial compressé par le software. 
+model_ reduced désigne le nouveau modèle résultant d'une diminution du nombre de neurones du modèle initial. 
+
+Le but est ici de comparer les résultats de ces deux intégrations différentes.
