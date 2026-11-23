@@ -5,3 +5,6 @@ initmodel_compressed désigne le modèle initial compressé par le software.
 model_ reduced désigne le nouveau modèle résultant d'une diminution du nombre de neurones du modèle initial. 
 
 Le but est ici de comparer les résultats de ces deux intégrations différentes.
+
+Après avoir visualisé les résultats pour une inférence de 100 images sur les deux modèles embarqués, comme ceux-ci sont tous les deux de 99%,
+j'envisage de recommencer avec cette fois une inférence de 500 images.  
