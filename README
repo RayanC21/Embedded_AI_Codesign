@@ -1,0 +1,38 @@
+Ce git répertorie mon travail concernant l'intégration d'un modèle d'IA de reconnaissance de chiffres manuscrits. 
+Afin d'intégrer ce modèle, j'ai utiliser l'outil cubeai de ST et la librairie AIfES. 
+Ainsi il y a 3 intégrations différentes, certaines d'entre elles nécessitent une réduction du modèle initial. 
+
+Ci-dessous, voici un extrait du jupyter Notebook montrant les différents modèles utilisés.
+(un à la fois)
+
+
+Modele initial
+model_mnist = tf.keras.models.Sequential([
+    tf.keras.layers.Input(shape=(C*H*W,)),
+    tf.keras.layers.Dense(512, activation = "relu"),
+    tf.keras.layers.Dense(256, activation = "relu"),
+    tf.keras.layers.Dense(128, activation = "relu"),
+    tf.keras.layers.Dense(64, activation = "relu"),
+    tf.keras.layers.Dense(10, activation = "softmax")
+])
+
+Modele reduit pour cubeai
+model_mnist = tf.keras.models.Sequential([
+    tf.keras.layers.Input(shape=(C*H*W,)),
+    tf.keras.layers.Dense(512, activation = "relu"),
+    tf.keras.layers.Dense(128, activation = "relu"),
+    tf.keras.layers.Dense(64, activation = "relu"),
+    tf.keras.layers.Dense(16, activation = "relu"),
+    tf.keras.layers.Dense(10, activation = "softmax")
+])
+
+Modele reduit pour aifes
+model_mnist = tf.keras.models.Sequential([
+    tf.keras.layers.Input(shape=(C*H*W,)),
+    tf.keras.layers.Dense(512, activation = "relu"),
+    tf.keras.layers.Dense(128, activation = "relu"),
+    tf.keras.layers.Dense(64, activation = "relu"),
+    tf.keras.layers.Dense(16, activation = "relu"),
+    tf.keras.layers.Dense(10, activation = "softmax")
+])
+model_mnist.summary()

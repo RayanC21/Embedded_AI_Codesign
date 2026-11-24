@@ -1,0 +1,7 @@
+Ici on choisit d'intégrer le modèle IA grâce à la librairie AIfES. 
+
+Le modèle initial étant trop volumineux pour la carte, je l'ai réduit. 
+
+analyze_initmodel restranscrit l'erreur concernant le manque d'espace dans la mémoire FLASH. 
+
+result_model_reduced montre le résultat d'une inférence de 100 images. 
