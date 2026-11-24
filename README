@@ -36,3 +36,8 @@ model_mnist = tf.keras.models.Sequential([
     tf.keras.layers.Dense(10, activation = "softmax")
 ])
 model_mnist.summary()
+
+De plus, Embedded_AI_0.zip contient le projet STM32CubeIDE permettant d'utiliser le software CUBEAI.
+De même pour Embedded_AI_AIfES.zip contenant cette fois-ci le projet impliquant la librairie aifes. 
+
+Enfin Embedded_AI est une copie de mon dossier de travail. 
