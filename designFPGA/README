@@ -1,0 +1,15 @@
+Ce repertoire concerne l'utilisation de la Zedboard pour une inférence sur le modele d'ia intégré via AIfES. 
+
+J'ai choisis comme IP, une simple IP gérant le démarrage de l'inférence. 
+Plus précisément, elle utilise le bouton central (BTNC) comme signal de démarrage de 
+l'inférence et les huits LEDs pour afficher en binaire la précision finale (après l'inférence de 100 images).
+
+Etapes pour réaliser une inférence via la Zedboard:
+-Brancher la Zedboard puis vérifier le port COM et modifier le script python en conséquence. 
+-Programmer la Zedboard puis run l'application appAifES.
+-Run le script python s'occupant de la communication.
+-Appuyer sur le bouton BTNC pour démarrer l'inférence.
+-Visualiser la valeur en binaire de la précision finale (après la fin de l'inférence).
+
+Pour refaire une inférence, il suffit de relancer le script python puis de rappuyer sur le bouton centrale de 
+la Zedboard. 
