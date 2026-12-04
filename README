@@ -37,8 +37,14 @@ model_mnist = tf.keras.models.Sequential([
 ])
 model_mnist.summary()
 
+Ce projet est composé de 3 répertoires:
+    -embeddedAI_xcubeai contient mon travail d'intégration du modèle dans la carte ST via le software de STM32CubeIDE
+    -embeddedAI_aifes contient mon travail d'intégration du modèle dans la carte ST via la bibliothèque AIfES
+    -designFPGA contient mon travail d'intégration du modèle dans la Zedboard via la bibliothèque AIfES ainsi que l'IP que j'ai
+choisis de développer. 
+
 De plus, Embedded_AI_0.zip contient le projet STM32CubeIDE permettant d'utiliser le software CUBEAI.
 De même pour Embedded_AI_AIfES.zip contenant cette fois-ci le projet impliquant la librairie aifes. 
 
-Enfin Embedded_AI est une copie de mon dossier de travail avec le script python concernant la communication de la carte STM ou Zedboard.
-Nouveau script de communication pour la Zedboard, en accord avec mon IP gérant l'inférence de 100 images. 
+Enfin Embedded_AI est une copie de mon dossier de travail avec le script python concernant la communication
+de la carte STM ou Zedboard.
