@@ -40,4 +40,5 @@ model_mnist.summary()
 De plus, Embedded_AI_0.zip contient le projet STM32CubeIDE permettant d'utiliser le software CUBEAI.
 De même pour Embedded_AI_AIfES.zip contenant cette fois-ci le projet impliquant la librairie aifes. 
 
-Enfin Embedded_AI est une copie de mon dossier de travail. 
+Enfin Embedded_AI est une copie de mon dossier de travail avec le script python concernant la communication de la carte STM ou Zedboard.
+Nouveau script de communication pour la Zedboard, en accord avec mon IP gérant l'inférence de 100 images. 
